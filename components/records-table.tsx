@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { Highlight } from './highlight';
 import { ArchiveDialog, type ArchiveTarget } from './archive-dialog';
+import { ExportMenu } from './export-menu';
 import { restore } from '@/app/(home)/records/actions';
 import { BLOCKER_BADGES } from '@/lib/intake-schema';
 
@@ -318,6 +319,8 @@ export function RecordsTable({
           {visible.length.toLocaleString()} of {rows.length.toLocaleString()} loaded ·{' '}
           {total.toLocaleString()} in the ledger
         </span>
+
+        <ExportMenu ids={idsField} count={selected.size} />
       </div>
 
       {selected.size > 0 && (
@@ -330,18 +333,6 @@ export function RecordsTable({
               </span>
             )}
           </span>
-
-          {/* Native form POST rather than fetch — the browser handles the download,
-              and a few thousand ids would blow past URL length limits on a GET. */}
-          <form method="POST" action="/records/export" className="contents">
-            <input type="hidden" name="ids" value={idsField} />
-            <button
-              type="submit"
-              className="rounded-lg bg-fd-primary px-3 py-1.5 text-xs font-medium text-fd-primary-foreground"
-            >
-              Export selected as CSV
-            </button>
-          </form>
 
           <button
             type="button"

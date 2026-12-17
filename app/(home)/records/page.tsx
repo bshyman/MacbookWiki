@@ -71,12 +71,6 @@ export default async function RecordsPage(props: PageProps<'/records'>) {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <a
-            href="/records/export"
-            className="rounded-lg border border-fd-border px-4 py-2 text-sm"
-          >
-            Export CSV
-          </a>
           <Link
             href="/records/import"
             className="rounded-lg border border-fd-border px-4 py-2 text-sm"
